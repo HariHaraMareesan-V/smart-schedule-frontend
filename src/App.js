@@ -1,24 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Signup from "./components/Signup";
+import Login from "./components/Login";
+import AdminDashboard from "./components/AdminDashboard";
+import FacultyDashboard from "./components/FacultyDashboard";
+import StudentDashboard from "./components/StudentDashboard";
+import Navbar from "./components/Navbar";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Navbar />
+      <div className="container mt-4">
+        <Routes>
+          <Route path="/" element={<Signup />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/faculty" element={<FacultyDashboard />} />
+          <Route path="/student" element={<StudentDashboard />} />
+        </Routes>
+      </div>
+      <footer className="text-center text-muted py-3">
+        © 2025 Smart Schedule | Built for Smart India Hackathon
+      </footer>
+    </Router>
   );
 }
 
