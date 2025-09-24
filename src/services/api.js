@@ -1,4 +1,4 @@
-const BASE_URL = "http://localhost:5000/api";
+const BASE_URL = process.env.REACT_APP_API_URL || "https://smart-schedule-backend.onrender.com/api";
 
 export async function registerUser(data) {
   const res = await fetch(`${BASE_URL}/auth/register`, {
